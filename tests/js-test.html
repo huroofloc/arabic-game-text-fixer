@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><title>JS parity test</title>
+<pre id="o">running</pre>
+<script src="../js/huroof-arabic.js"></script>
+<script>
+fetch('vectors.json').then(r=>r.json()).then(v=>{let bad=[];
+v.forEach(c=>{const H=HuroofArabic;
+ if(H.fix(c.in)!==c.fix)bad.push('fix:'+c.in);
+ if(H.shape(c.in)!==c.shape)bad.push('shape:'+c.in);
+ if(H.fix(c.in,false)!==c.fixNoH)bad.push('noH:'+c.in);});
+document.getElementById('o').textContent=bad.length?('FAIL '+bad.length+'\n'+bad.join('\n')):('PASS '+v.length*3);});
+</script>
